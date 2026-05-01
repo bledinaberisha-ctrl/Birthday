@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gëzuar Ditëlindjen Jetmir ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color: #fff;
+    overflow: hidden;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.page {
+    position: relative;
+    z-index: 1;
+    display: none;
+    height: 100vh;
+    padding: 30px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: fadeIn 1s ease;
+}
+
+.active {
+    display: flex;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+}
+
+p {
+    font-size: 18px;
+    max-width: 400px;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 30px;
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4d6d;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="page active" id="page1">
+    <h1>Sot është një ditë e veçantë… 🎂</h1>
+    <p>Sepse lindi njeriu që ma ka mbushur jetën me dashuri… Jetmir ❤️</p>
+    <button onclick="nextPage(2)">Vazhdo ➡️</button>
+</div>
+
+<div class="page" id="page2">
+    <h1>Gëzuar 29-vjetorin 💙</h1>
+    <p>
+    Gëzuar ditëlindjen dashuria ime Jetmir!  
+    Ti je gjithçka për mua.  
+    Dhe këtë vit është edhe më e veçantë…  
+    sepse do bëhesh baba ❤️
+    </p>
+    <button onclick="nextPage(3)">Kliko këtu 💖</button>
+</div>
+
+<div class="page" id="page3">
+    <h1>Të dua pafund ❤️</h1>
+    <p>
+    Të dua në çdo moment…  
+    për buzëqeshjen tënde dhe dashurinë që më jep.  
+    (Edhe kur më nervozon 😄)
+    </p>
+</div>
+
+<script>
+function nextPage(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+}
+
+// Fireworks
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createFirework(){
+    let x = Math.random()*canvas.width;
+    let y = Math.random()*canvas.height/2;
+    for(let i=0;i<50;i++){
+        particles.push({
+            x: x,
+            y: y,
+            dx: (Math.random()-0.5)*5,
+            dy: (Math.random()-0.5)*5,
+            life: 100
+        });
+    }
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i)=>{
+        p.x+=p.dx;
+        p.y+=p.dy;
+        p.life--;
+        ctx.fillRect(p.x,p.y,2,2);
+        if(p.life<=0) particles.splice(i,1);
+    });
+    requestAnimationFrame(animate);
+}
+
+setInterval(createFirework,1000);
+animate();
+</script>
+
+</body>
+</html>
